@@ -1,3 +1,4 @@
 from frappe.model.document import Document
-class CreditControlPosProfileRule(Document):
+
+class CreditControlPOSProfileRule(Document):
     pass
