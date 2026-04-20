@@ -1,0 +1,76 @@
+{
+  "actions": [],
+  "autoname": "autoincrement",
+  "creation": "2025-04-20 22:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "territory",
+    "allowed_ageing_days",
+    "action",
+    "override_roles",
+    "remarks"
+  ],
+  "fields": [
+    {
+      "columns": 1,
+      "default": "1",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Enabled"
+    },
+    {
+      "columns": 2,
+      "fieldname": "territory",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Territory",
+      "options": "Territory",
+      "reqd": 1
+    },
+    {
+      "columns": 2,
+      "fieldname": "allowed_ageing_days",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Allowed Ageing Days",
+      "reqd": 1
+    },
+    {
+      "columns": 2,
+      "default": "Hard Block",
+      "fieldname": "action",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Action",
+      "options": "Hard Block\nWarning Only"
+    },
+    {
+      "fieldname": "override_roles",
+      "fieldtype": "Small Text",
+      "label": "Override Roles"
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Remarks"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "istable": 1,
+  "links": [],
+  "modified": "2025-04-20 22:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Credit Control",
+  "name": "Credit Control Territory Rule",
+  "naming_rule": "Autoincrement",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "creation",
+  "sort_order": "ASC",
+  "states": [],
+  "track_changes": 0
+}

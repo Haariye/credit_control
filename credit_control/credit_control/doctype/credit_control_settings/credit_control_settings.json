@@ -1,0 +1,308 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "creation": "2025-04-20 22:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "section_general",
+    "default_ageing_days",
+    "default_action",
+    "column_break_general",
+    "include_unpaid",
+    "include_partly_paid",
+    "ignore_zero_outstanding",
+    "only_submitted_invoices",
+    "section_enforcement",
+    "enforce_on_sales_invoice",
+    "enforce_on_sales_order",
+    "enforce_on_delivery_note",
+    "column_break_enforcement",
+    "enforce_on_pos",
+    "strict_pos_control",
+    "section_override",
+    "require_override_reason",
+    "override_duration_hours",
+    "column_break_override",
+    "override_roles",
+    "section_logging",
+    "log_blocked_attempts",
+    "log_overrides",
+    "column_break_logging",
+    "log_warnings",
+    "log_exemptions",
+    "section_priority",
+    "rule_priority_order",
+    "section_customer_group_rules",
+    "customer_group_rules",
+    "section_territory_rules",
+    "territory_rules",
+    "section_pos_profile_rules",
+    "pos_profile_rules",
+    "section_company_rules",
+    "company_rules",
+    "section_branch_rules",
+    "branch_rules"
+  ],
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enable Credit Control",
+      "default": "0",
+      "bold": 1,
+      "description": "Master switch \u2014 when unchecked the entire credit ageing policy is inactive."
+    },
+    {
+      "fieldname": "section_general",
+      "fieldtype": "Section Break",
+      "label": "General Policy"
+    },
+    {
+      "fieldname": "default_ageing_days",
+      "fieldtype": "Int",
+      "label": "Default Allowed Ageing Days",
+      "default": "60",
+      "reqd": 1,
+      "description": "Invoices overdue by more than this many days trigger the policy."
+    },
+    {
+      "fieldname": "default_action",
+      "fieldtype": "Select",
+      "label": "Default Action",
+      "options": "Hard Block\nWarning Only",
+      "default": "Hard Block",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_general",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "include_unpaid",
+      "fieldtype": "Check",
+      "label": "Include Fully Unpaid Invoices",
+      "default": "1"
+    },
+    {
+      "fieldname": "include_partly_paid",
+      "fieldtype": "Check",
+      "label": "Include Partly Paid Invoices",
+      "default": "1"
+    },
+    {
+      "fieldname": "ignore_zero_outstanding",
+      "fieldtype": "Check",
+      "label": "Ignore Customers with Zero Outstanding",
+      "default": "1"
+    },
+    {
+      "fieldname": "only_submitted_invoices",
+      "fieldtype": "Check",
+      "label": "Consider Only Submitted Invoices",
+      "default": "1"
+    },
+    {
+      "fieldname": "section_enforcement",
+      "fieldtype": "Section Break",
+      "label": "Enforcement Scope"
+    },
+    {
+      "fieldname": "enforce_on_sales_invoice",
+      "fieldtype": "Check",
+      "label": "Enforce on Sales Invoice",
+      "default": "1"
+    },
+    {
+      "fieldname": "enforce_on_sales_order",
+      "fieldtype": "Check",
+      "label": "Enforce on Sales Order",
+      "default": "1"
+    },
+    {
+      "fieldname": "enforce_on_delivery_note",
+      "fieldtype": "Check",
+      "label": "Enforce on Delivery Note",
+      "default": "1"
+    },
+    {
+      "fieldname": "column_break_enforcement",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "enforce_on_pos",
+      "fieldtype": "Check",
+      "label": "Enforce on POS Transactions",
+      "default": "1"
+    },
+    {
+      "fieldname": "strict_pos_control",
+      "fieldtype": "Check",
+      "label": "Strict POS Control (always Hard Block at POS)",
+      "default": "1",
+      "description": "If checked, POS transactions always use Hard Block regardless of Warning Only setting."
+    },
+    {
+      "fieldname": "section_override",
+      "fieldtype": "Section Break",
+      "label": "Override Policy"
+    },
+    {
+      "fieldname": "require_override_reason",
+      "fieldtype": "Check",
+      "label": "Require Override Reason",
+      "default": "1"
+    },
+    {
+      "fieldname": "override_duration_hours",
+      "fieldtype": "Int",
+      "label": "Temporary Override Duration (hours)",
+      "default": "24"
+    },
+    {
+      "fieldname": "column_break_override",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "override_roles",
+      "fieldtype": "Small Text",
+      "label": "Global Override Roles",
+      "description": "Comma-separated roles, e.g. 'Credit Controller, Accounts Manager, System Manager'"
+    },
+    {
+      "fieldname": "section_logging",
+      "fieldtype": "Section Break",
+      "label": "Logging"
+    },
+    {
+      "fieldname": "log_blocked_attempts",
+      "fieldtype": "Check",
+      "label": "Log Blocked Attempts",
+      "default": "1"
+    },
+    {
+      "fieldname": "log_overrides",
+      "fieldtype": "Check",
+      "label": "Log Overrides",
+      "default": "1"
+    },
+    {
+      "fieldname": "column_break_logging",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "log_warnings",
+      "fieldtype": "Check",
+      "label": "Log Warnings",
+      "default": "0"
+    },
+    {
+      "fieldname": "log_exemptions",
+      "fieldtype": "Check",
+      "label": "Log Exempt Customer Sales",
+      "default": "0"
+    },
+    {
+      "fieldname": "section_priority",
+      "fieldtype": "Section Break",
+      "label": "Rule Priority"
+    },
+    {
+      "fieldname": "rule_priority_order",
+      "fieldtype": "Small Text",
+      "label": "Rule Priority Order",
+      "default": "Customer, POS Profile, Branch, Customer Group, Territory, Company, Global",
+      "description": "Comma-separated priority from highest to lowest."
+    },
+    {
+      "fieldname": "section_customer_group_rules",
+      "fieldtype": "Section Break",
+      "label": "Customer Group Rules",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "customer_group_rules",
+      "fieldtype": "Table",
+      "label": "Customer Group Rules",
+      "options": "Credit Control Customer Group Rule"
+    },
+    {
+      "fieldname": "section_territory_rules",
+      "fieldtype": "Section Break",
+      "label": "Territory Rules",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "territory_rules",
+      "fieldtype": "Table",
+      "label": "Territory Rules",
+      "options": "Credit Control Territory Rule"
+    },
+    {
+      "fieldname": "section_pos_profile_rules",
+      "fieldtype": "Section Break",
+      "label": "POS Profile Rules",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "pos_profile_rules",
+      "fieldtype": "Table",
+      "label": "POS Profile Rules",
+      "options": "Credit Control POS Profile Rule"
+    },
+    {
+      "fieldname": "section_company_rules",
+      "fieldtype": "Section Break",
+      "label": "Company Rules",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "company_rules",
+      "fieldtype": "Table",
+      "label": "Company Rules",
+      "options": "Credit Control Company Rule"
+    },
+    {
+      "fieldname": "section_branch_rules",
+      "fieldtype": "Section Break",
+      "label": "Branch Rules (optional)",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "branch_rules",
+      "fieldtype": "Table",
+      "label": "Branch Rules",
+      "options": "Credit Control Branch Rule"
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2025-04-20 22:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Credit Control",
+  "name": "Credit Control Settings",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1
+    },
+    {
+      "role": "Credit Controller",
+      "read": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

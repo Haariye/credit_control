@@ -1,0 +1,17 @@
+include MANIFEST.in
+include requirements.txt
+include *.md
+include *.py
+include *.txt
+recursive-include credit_control *.css
+recursive-include credit_control *.csv
+recursive-include credit_control *.html
+recursive-include credit_control *.js
+recursive-include credit_control *.json
+recursive-include credit_control *.md
+recursive-include credit_control *.png
+recursive-include credit_control *.py
+recursive-include credit_control *.svg
+recursive-include credit_control *.txt
+recursive-exclude credit_control *.pyc
+recursive-exclude credit_control __pycache__

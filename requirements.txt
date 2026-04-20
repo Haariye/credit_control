@@ -1,0 +1,1 @@
+# credit_control requires frappe and erpnext (installed via bench)

@@ -1,0 +1,258 @@
+{
+  "actions": [],
+  "autoname": "CC-LOG-.#####",
+  "creation": "2025-04-20 22:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "timestamp",
+    "action_type",
+    "customer",
+    "customer_name",
+    "column_break_1",
+    "transaction_doctype",
+    "transaction_name",
+    "company",
+    "section_context",
+    "pos_profile",
+    "branch",
+    "user",
+    "salesperson",
+    "column_break_2",
+    "customer_group",
+    "territory",
+    "section_ageing",
+    "overdue_amount",
+    "allowed_days",
+    "actual_overdue_days",
+    "oldest_overdue_invoice",
+    "column_break_3",
+    "rule_source",
+    "policy_action",
+    "section_override",
+    "reason",
+    "approver",
+    "column_break_4",
+    "override_expiry",
+    "system_remarks"
+  ],
+  "fields": [
+    {
+      "fieldname": "timestamp",
+      "fieldtype": "Datetime",
+      "label": "Timestamp",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "columns": 2
+    },
+    {
+      "fieldname": "action_type",
+      "fieldtype": "Select",
+      "label": "Action Type",
+      "options": "\nBlocked\nWarning Shown\nOverride Granted\nOverride Used\nTemporary Bypass Enabled\nTemporary Bypass Expired\nExempt Customer Sale\nPOS Violation Attempt\nPassed\nRule Source Applied",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "columns": 2
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "columns": 2
+    },
+    {
+      "fieldname": "customer_name",
+      "fieldtype": "Data",
+      "label": "Customer Name",
+      "fetch_from": "customer.customer_name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "transaction_doctype",
+      "fieldtype": "Link",
+      "label": "Transaction DocType",
+      "options": "DocType",
+      "in_list_view": 1,
+      "columns": 1
+    },
+    {
+      "fieldname": "transaction_name",
+      "fieldtype": "Dynamic Link",
+      "label": "Transaction",
+      "options": "transaction_doctype",
+      "in_list_view": 1,
+      "columns": 2
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "section_context",
+      "fieldtype": "Section Break",
+      "label": "Context"
+    },
+    {
+      "fieldname": "pos_profile",
+      "fieldtype": "Link",
+      "label": "POS Profile",
+      "options": "POS Profile",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "branch",
+      "fieldtype": "Data",
+      "label": "Branch"
+    },
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "label": "User",
+      "options": "User",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "salesperson",
+      "fieldtype": "Data",
+      "label": "Salesperson / Cashier"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "customer_group",
+      "fieldtype": "Link",
+      "label": "Customer Group",
+      "options": "Customer Group"
+    },
+    {
+      "fieldname": "territory",
+      "fieldtype": "Link",
+      "label": "Territory",
+      "options": "Territory"
+    },
+    {
+      "fieldname": "section_ageing",
+      "fieldtype": "Section Break",
+      "label": "Ageing Details"
+    },
+    {
+      "fieldname": "overdue_amount",
+      "fieldtype": "Currency",
+      "label": "Overdue Outstanding Amount"
+    },
+    {
+      "fieldname": "allowed_days",
+      "fieldtype": "Int",
+      "label": "Allowed Ageing Days"
+    },
+    {
+      "fieldname": "actual_overdue_days",
+      "fieldtype": "Int",
+      "label": "Actual Overdue Days"
+    },
+    {
+      "fieldname": "oldest_overdue_invoice",
+      "fieldtype": "Link",
+      "label": "Oldest Overdue Invoice",
+      "options": "Sales Invoice"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "rule_source",
+      "fieldtype": "Data",
+      "label": "Rule Source"
+    },
+    {
+      "fieldname": "policy_action",
+      "fieldtype": "Select",
+      "label": "Policy Action",
+      "options": "\nHard Block\nWarning Only"
+    },
+    {
+      "fieldname": "section_override",
+      "fieldtype": "Section Break",
+      "label": "Override Details"
+    },
+    {
+      "fieldname": "reason",
+      "fieldtype": "Small Text",
+      "label": "Reason"
+    },
+    {
+      "fieldname": "approver",
+      "fieldtype": "Link",
+      "label": "Approver",
+      "options": "User"
+    },
+    {
+      "fieldname": "column_break_4",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "override_expiry",
+      "fieldtype": "Datetime",
+      "label": "Override Expiry"
+    },
+    {
+      "fieldname": "system_remarks",
+      "fieldtype": "Small Text",
+      "label": "System Remarks"
+    }
+  ],
+  "in_create": 1,
+  "index_web_pages_for_search": 0,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2025-04-20 22:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Credit Control",
+  "name": "Credit Control Log",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "export": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "export": 1
+    },
+    {
+      "role": "Credit Controller",
+      "read": 1,
+      "export": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1
+    }
+  ],
+  "sort_field": "timestamp",
+  "sort_order": "DESC",
+  "title_field": "customer_name",
+  "track_changes": 0
+}
